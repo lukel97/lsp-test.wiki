@@ -12,6 +12,7 @@ We could make a tool to act as a conduit for recording client output so that the
 
 ## Programatic
 The framework should also provide a manual alternative to specifying client interaction through the `Session` monad and related functions. This could be used to build up more general smoke tests.
+`hunit` or other testing frameworks could be used to run tests - this could either be included directly by the test file or the framework could wrap around it.
 
 # Language agnostic
 haskell-lsp-test aims to eventually be language agnostic, so it should be able to work with any LSP server.

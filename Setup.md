@@ -26,9 +26,12 @@ runSession "hie" fullCaps "my/dir" = do
   -- send and wait for the response
   rsp <- sendRequest TextDocumentDocumentSymbol params
   -- or manually send and wait
-  reqId <- sendRequest' TextDocumentSymbol params
+  sendRequest' TextDocumentSymbol params
   -- next immediate message must be a DocumentSymbolsResponse
-  rsp' <- message :: Session DocumentSymbolsResponse
+  message :: Session DocumentSymbolsResponse
+
+  let closeParams = DidCloseTextDocumentParams doc
+  sendNotification TextDocumentDidClose closeParams
 ```
 
 ## Combinators

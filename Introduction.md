@@ -16,7 +16,7 @@ runSession "hie" fullCaps "my/project" $ do
     
 Tests are contained within a `Session`, a complete connection between your server and the test client from the initialise request to the exit notification.
 There are a bunch of built in functions for doing common actions, such as opening a document or asserting that you receive a message. These all use [Haskell.LSP.Types](https://hackage.haskell.org/package/haskell-lsp-types-0.4.0.0/docs/Language-Haskell-LSP-TH-DataTypesJSON.html), which you probably want to import as well.
-[HUnit](https://hackage.haskell.org/package/HUnit) is also useful if you want to use it to write unit tests.
+[HSpec](http://hspec.github.io) is also useful if you want to use it to write unit tests.
 
 ## Sending and receiving manually
 

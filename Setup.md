@@ -15,8 +15,25 @@ runSession "hie" fullCaps "my/project" $ do
 ```
     
 Tests are contained within a `Session`, a complete connection between your server and the test client from the initialise request to the exit notification.
-There are a bunch of built in functions for doing common actions, such as opening a document or asserting that you receive a message. These all use `Haskell.LSP.Types`, which you probably want to import as well.
-However, `Session` is actually a parser under the hood, so you can use all your favourite combinators:
+There are a bunch of built in functions for doing common actions, such as opening a document or asserting that you receive a message. These all use [Haskell.LSP.Types](https://hackage.haskell.org/package/haskell-lsp-types-0.4.0.0/docs/Language-Haskell-LSP-TH-DataTypesJSON.html), which you probably want to import as well.
+
+## Sending and receiving manually
+
+```haskell
+runSession "hie" fullCaps "my/dir" = do
+  doc <- openDoc "Foo.hs" "haskell"
+  let params = DocumentSymbolParams doc
+  -- send and wait for the response
+  rsp <- sendRequest TextDocumentDocumentSymbol params
+  -- or manually send and wait
+  reqId <- sendRequest' TextDocumentSymbol params
+  -- next immediate message must be a DocumentSymbolsResponse
+  rsp' <- message :: Session DocumentSymbolsResponse
+```
+
+## Combinators
+
+`Session` is actually a parser under the hood, so you can use all your favourite combinators:
 
 ```haskell
 nEdits :: Session [ApplyWorkspaceEditRequest]

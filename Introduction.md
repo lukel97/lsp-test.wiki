@@ -4,8 +4,8 @@ It's a framework that lets you control a mock LSP client to talk to your server.
 # How to use
 
 ```haskell
-import Haskell.LSP.Test
-import Haskell.LSP.Types
+import Language.Haskell.LSP.Test
+import Language.Haskell.LSP.Types
 runSession "hie" fullCaps "my/project" $ do
   doc <- openDoc "Bar.hs" "haskell"
   loggingNotification -- assert we receive a logging type message
@@ -27,7 +27,7 @@ runSession "hie" fullCaps "my/dir" = do
   -- send and wait for the response
   rsp <- sendRequest TextDocumentDocumentSymbol params
   -- or manually send and wait
-  sendRequest' TextDocumentSymbol params
+  sendRequest TextDocumentSymbol params
   -- next immediate message must be a DocumentSymbolsResponse
   message :: Session DocumentSymbolsResponse
 

@@ -43,3 +43,6 @@ runSession "hie" fullCaps "my/dir" = do
 nEdits :: Session [ApplyWorkspaceEditRequest]
 nEdits = skipManyTill anyResponse (count n (message :: Session ApplyWorkspaceEditRequest))
 ```
+
+# My server's not written in Haskell
+[Check out the guide for setting up a minimal Haskell environment for running tests](https://github.com/Bubba/haskell-lsp-test/wiki/Setting-up-Haskell)

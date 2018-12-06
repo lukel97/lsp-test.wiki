@@ -42,7 +42,7 @@ test-suite tests
   type:          exitcode-stdio-1.0
   main-is:       Test.hs
   build-depends: base
-               , haskell-lsp-test
+               , lsp-test
 ```
 
 And inside `Test.hs`
@@ -57,7 +57,7 @@ To run your tests, inside the `tests` directory call
 cabal new-test
 ```
 
-And `haskell-lsp-test` should now be running your server!
+And `lsp-test` should now be running your server!
 
 ## With HSpec
 
@@ -67,7 +67,7 @@ test-suite tests
   type:          exitcode-stdio-1.0
   main-is:       Test.hs
   build-depends: base
-               , haskell-lsp-test
+               , lsp-test
                , hspec
 ```
 

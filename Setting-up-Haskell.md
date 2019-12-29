@@ -54,7 +54,7 @@ main = runSession "my-server" fullCaps "." $
 
 To run your tests, inside the `tests` directory call
 ```haskell
-cabal new-test
+cabal test
 ```
 
 And `lsp-test` should now be running your server!

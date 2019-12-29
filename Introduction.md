@@ -6,7 +6,7 @@ It's a framework that lets you control a mock LSP client to talk to your server.
 ```haskell
 import Language.Haskell.LSP.Test
 import Language.Haskell.LSP.Types
-runSession "hie" fullCaps "my/project" $ do
+main = runSession "hie" fullCaps "my/project" $ do
   doc <- openDoc "Bar.hs" "haskell"
   loggingNotification -- assert we receive a logging type message
   diags <- getDefinitions doc (Position 4 5)

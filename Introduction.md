@@ -21,7 +21,7 @@ There are a bunch of built in functions for doing common actions, such as openin
 ## Sending and receiving manually
 
 ```haskell
-runSession "hie" fullCaps "my/dir" = do
+runSession "hie" fullCaps "my/dir" $ do
   doc <- openDoc "Foo.hs" "haskell"
   let params = DocumentSymbolParams doc
   -- send and wait for the response
